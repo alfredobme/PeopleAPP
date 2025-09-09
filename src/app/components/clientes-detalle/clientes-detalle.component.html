@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>Detalle Cliente</h2>
+<br>
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-grid">
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Identificacion</mat-label>
+        <input matInput formControlName="identificacion">
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombres</mat-label>
+        <input matInput formControlName="nombres">
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Apellidos</mat-label>
+        <input matInput formControlName="apellidos">
+      </mat-form-field>
+    </div>  
+
+    <div class="row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Direccion</mat-label>
+        <input matInput formControlName="direccion">
+      </mat-form-field>   
+    </div>  
+
+    <div class="row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Telefono</mat-label>
+        <input matInput formControlName="telefono">
+      </mat-form-field>
+    </div>  
+
+    <div class="row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>País</mat-label>
+        <mat-select formControlName="paisId">
+          <mat-option *ngFor="let pais of paises" [value]="pais.id">
+            {{ pais.nombre }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close color="primary">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="eliminarCliente()">Eliminar</button>
+  <button mat-raised-button color="primary" (click)="modificarCliente()">Grabar</button>
+</mat-dialog-actions>

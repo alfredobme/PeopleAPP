@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>Detalle País</h2>
+<br>
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-grid">
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>ID</mat-label>
+        <input matInput formControlName="id" readonly>
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="nombre">
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close color="primary">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="eliminarPais()">Eliminar</button>
+  <button mat-raised-button color="primary" (click)="modificarPais()">Grabar</button>
+</mat-dialog-actions>

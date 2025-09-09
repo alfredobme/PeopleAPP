@@ -1,0 +1,14 @@
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+.full-width {
+  flex: 1;
+}

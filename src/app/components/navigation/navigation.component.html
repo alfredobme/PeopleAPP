@@ -1,0 +1,75 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav 
+      #drawer class="sidenav" 
+      fixedInViewport
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+      [mode]="(isHandset$ | async) ? 'over' : 'side'"
+      [opened]="(isHandset$ | async) === false">
+
+    <!-- Logo -->  
+    <div class="sidenav-logo">
+      <img src="assets/logo.png" alt="Logo" />
+    </div>
+    <!-- Menu -->
+    <mat-nav-list class="menu-list">
+      <a mat-list-item 
+        [routerLink]="isLoggedIn ? '/dashboard' : null" 
+        routerLink="/dashboard1"
+        [class.disabled-link]="!isLoggedIn"
+        class="menu-item">
+        <div class="menu-flex">
+          <div class="menu-left">
+            <mat-icon>dashboard</mat-icon>
+            <span>Dashboard</span>
+          </div>
+        </div>        
+      </a>
+      <!-- Maestros -->
+      <a mat-list-item 
+        (click)="isLoggedIn && alternarSubmenuMaestros()" 
+        class="menu-item">
+        <div class="menu-flex">
+          <div class="menu-left">
+            <mat-icon>assignment</mat-icon>
+            <span>Maestros</span>
+          </div>
+          <mat-icon class="submenu-icon">
+            {{ submenuMaestros ? 'expand_less' : 'expand_more' }}
+          </mat-icon>
+        </div>        
+      </a>
+      <a mat-list-item *ngIf="submenuMaestros" routerLink="/clienteslistado" class="submenu-item">
+        <span>Clientes</span>
+      </a>
+      <a mat-list-item *ngIf="submenuMaestros" routerLink="/paiseslistado" class="submenu-item">
+        <span>Países</span>
+      </a>
+
+      <!-- Cerrar Sesion -->
+      <a mat-list-item 
+        (click)="logout()" 
+        [routerLink]="isLoggedIn ? '/dashboard' : null" 
+        routerLink="/dashboard1"
+        [class.disabled-link]="!isLoggedIn"
+        class="menu-item">
+        <div class="menu-flex">
+          <div class="menu-left">
+            <mat-icon>logout</mat-icon>
+            <span>Cerrar sesión</span>
+          </div>
+        </div>        
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content class="sidenav-content">
+    <!-- ToolBar -->
+    <mat-toolbar class="custom-toolbar">
+      <!-- Button Mostrar Menu -->
+      <button type="button" aria-label="Toggle sidenav" mat-icon-button (click)="drawer.toggle()">
+          <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+      </button>
+    </mat-toolbar>
+    <!-- DashBoard -->
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
