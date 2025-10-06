@@ -1,38 +1,19 @@
 import { Component, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatSort } from '@angular/material/sort';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatDialog } from '@angular/material/dialog';
+import { MATERIAL_IMPORTS } from '../../../ui/material/material.imports';
 import { ClienteUpdate } from '../../models/cliente-update.model';
-import { MatTableModule, MatTableDataSource } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSort, MatSortModule } from '@angular/material/sort';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatIconModule } from '@angular/material/icon';
-import { MatCardModule } from '@angular/material/card';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ClientesService } from '../../services/clientes/clientes.service';
 import { ClientesNuevoComponent } from '../clientes-nuevo/clientes-nuevo.component';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { ClientesDetalleComponent } from '../clientes-detalle/clientes-detalle.component';
 
 @Component({
   selector: 'app-clientes-listado',
   standalone: true,
-  imports: [
-    CommonModule,
-    MatTableModule,
-    MatButtonModule,
-    MatSortModule,
-    MatPaginatorModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatIconModule,
-    MatCardModule,
-    MatDialogModule,
-    MatDatepickerModule,
-    MatNativeDateModule    
-  ],
+  imports: [CommonModule, ...MATERIAL_IMPORTS],
   templateUrl: './clientes-listado.component.html',
   styleUrl: './clientes-listado.component.css'
 })

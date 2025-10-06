@@ -1,37 +1,21 @@
 import { Component, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatSort } from '@angular/material/sort';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatDialog } from '@angular/material/dialog';
+import { MATERIAL_IMPORTS } from '../../../ui/material/material.imports';
 import { Pais } from '../../models/pais.model';
-import { MatTableModule, MatTableDataSource } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSort, MatSortModule } from '@angular/material/sort';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatIconModule } from '@angular/material/icon';
-import { MatCardModule } from '@angular/material/card';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { PaisesService } from '../../services/paises/paises.service';
 import { PaisesNuevoComponent } from '../paises-nuevo/paises-nuevo.component';
 import { PaisesDetalleComponent } from '../paises-detalle/paises-detalle.component';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 
 @Component({
   selector: 'app-paises-listado',
   standalone: true,
   imports: [
     CommonModule,
-    MatTableModule,
-    MatButtonModule,
-    MatSortModule,
-    MatPaginatorModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatIconModule,
-    MatCardModule,
-    MatDialogModule,
-    MatDatepickerModule,
-    MatNativeDateModule    
+    ...MATERIAL_IMPORTS
   ],
   templateUrl: './paises-listado.component.html',
   styleUrl: './paises-listado.component.css'
